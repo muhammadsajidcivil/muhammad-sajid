@@ -213,6 +213,45 @@
       animation: fadeIn 1.5s 1s ease forwards;
     }
 
+    /* 3D building */
+    .hero-3d {
+      position:absolute; z-index:1; right:0; top:70px; bottom:185px; width:50vw;
+      display:none;
+    }
+    .has-3d .hero-3d { display:block; }
+    .has-3d .hero-structure { display:none; }
+    .hero-3d canvas { width:100%; height:100%; display:block; touch-action:pan-y;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+    .hero-3d-ui {
+      position:absolute; left:0; right:0; bottom:0;
+      display:flex; flex-direction:column; align-items:center; gap:10px; text-align:center;
+      pointer-events:none;
+    }
+    .quake-btn {
+      pointer-events:auto; cursor:none;
+      font-family: var(--mono); font-size:12px; letter-spacing:2px; text-transform:uppercase;
+      padding:13px 26px; color: var(--cyan); background: rgba(7,9,26,0.8);
+      border:1px solid rgba(77,232,244,0.45);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .quake-btn:hover { background: var(--cyan); color: var(--navy); }
+    .quake-btn.on { background: var(--orange); border-color: var(--orange); color: var(--navy); }
+    .hero-3d-note { font-family: var(--mono); font-size:11px; letter-spacing:0.5px; color: var(--concrete2); }
+    @media(min-width:901px){
+      .has-3d .hero-name, .has-3d .hero-title, .has-3d .hero-actions { position:relative; z-index:2; max-width:46vw; }
+      .has-3d .hero-name { font-size: clamp(56px, 10vw, 150px); }
+      .has-3d .hero-title { font-size: clamp(22px, 2.3vw, 40px); letter-spacing:2.5px; }
+      .has-3d .hero-desc { max-width:min(480px, 44vw); }
+      .has-3d .hero-actions { margin-top:36px; }
+      .has-3d .hero-stats { margin-top:64px; padding-top:28px; }
+      .has-3d#hero { padding-top:100px; padding-bottom:40px; }
+    }
+    @media(max-width:900px){
+      .has-3d .hero-3d { position:relative; order:9; top:auto; bottom:auto; width:100%; height:440px; margin-top:40px; }
+      .has-3d .hero-stats { order:10; margin-top:48px; }
+    }
+
     /* Stats strip */
     .hero-stats {
       display:flex; gap:60px; margin-top:80px;
@@ -405,6 +444,27 @@
       display:flex; align-items:center; justify-content:center;
     }
     .project-svg { width:100%; height:100%; }
+    .project-visual canvas { display:none; width:100%; height:100%; touch-action:pan-y; }
+    .has-3d .project-visual canvas { display:block; }
+    .has-3d .project-visual .project-svg { display:none; }
+    .visual-note {
+      display:none; position:absolute; left:0; right:0; bottom:14px; padding:0 16px; text-align:center;
+      font-family: var(--mono); font-size:11px; letter-spacing:0.5px; color: var(--concrete2); pointer-events:none;
+    }
+    .has-3d .visual-note { display:block; }
+    /* The final year project card is wide, with the 3D model beside the text */
+    .project-card.feature { grid-column:1 / -1; }
+    .feature.has-3d .project-visual { height:380px; }
+    @media(min-width:901px){
+      .projects-grid { grid-template-columns:1fr 1fr; }
+      .project-card.feature { display:grid; grid-template-columns:1.15fr 1fr; }
+      .feature .project-visual { height:100%; min-height:300px; }
+      .feature.has-3d .project-visual { height:500px; }
+      .feature .project-body { align-self:center; padding:48px; }
+      .feature .project-title { font-size:44px; }
+      .feature .project-desc { font-size:15px; }
+      .feature .project-tag { font-size:11px; }
+    }
     .project-badge {
       position:absolute; top:16px; right:16px;
       font-family: var(--mono); font-size:9px;
@@ -745,13 +805,22 @@
   <p class="hero-desc">
     Structural analysis. Seismic engineering. Finite element modelling.
     Building what holds the world together —
-    from reinforced concrete frames to resilient high-rise systems.
+    from reinforced concrete frames to timber shear walls.
     <span class="cursor-blink">_</span>
   </p>
   <div class="hero-actions">
     <a class="btn-primary" href="#projects">View Projects</a>
     <a class="btn-secondary" href="Muhammad_Sajid_CV_Web.pdf" target="_blank" rel="noopener">Download CV</a>
     <a class="btn-secondary" href="#contact">Get In Touch</a>
+  </div>
+
+  <!-- 3D building: the 3-storey test building of the final year project -->
+  <div class="hero-3d" id="hero3d">
+    <canvas id="building" role="img" aria-label="Turning 3D model of a three-storey reinforced concrete building with infill walls"></canvas>
+    <div class="hero-3d-ui">
+      <button class="quake-btn" id="quakeBtn" type="button">Shake the building</button>
+      <div class="hero-3d-note">Drag to turn. Illustration only, movement is exaggerated.</div>
+    </div>
   </div>
 
   <div class="hero-stats">
@@ -799,9 +868,7 @@
       <p>
         From July to October 2026, I was a <strong>Mitacs Globalink Research Intern</strong>
         at the University of Northern British Columbia (UNBC), Canada. I studied
-        cross-laminated timber (CLT) shear walls and worked on a 3D-printed
-        demonstration model of the MechRV3D seismic-resilient mechanism for CLT
-        high-rise buildings.
+        the seismic performance of cross-laminated timber (CLT) shear walls.
       </p>
       <p>
         I am now looking for <strong>graduate research opportunities</strong> in
@@ -966,34 +1033,20 @@
   <div class="projects-grid">
 
     <!-- Project 1 -->
-    <div class="project-card reveal">
-      <div class="project-visual" style="background:#0d1230;">
+    <div class="project-card feature reveal" id="fypCard">
+      <div class="project-visual" id="fypView" style="background:#0d1230;">
+        <canvas id="fypBuilding" role="img" aria-label="Turning 3D model of the three-storey reinforced concrete test building, moving slowly under cyclic side loading"></canvas>
+        <!-- Shown only when 3D is not available -->
         <svg class="project-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-          <!-- RC Frame sketch -->
-          <rect x="40" y="30" width="12" height="150" fill="none" stroke="#4de8f4" stroke-width="2"/>
-          <rect x="180" y="30" width="12" height="150" fill="none" stroke="#4de8f4" stroke-width="2"/>
-          <rect x="320" y="30" width="12" height="150" fill="none" stroke="#4de8f4" stroke-width="2"/>
-          <rect x="40" y="28" width="292" height="12" fill="none" stroke="#4de8f4" stroke-width="2"/>
-          <rect x="40" y="100" width="292" height="10" fill="none" stroke="#4de8f4" stroke-width="2"/>
-          <rect x="40" y="170" width="292" height="10" fill="none" stroke="#4de8f4" stroke-width="2"/>
-          <!-- Masonry infill hatch -->
           <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="8" stroke="#ff6b1a" stroke-width="0.8" stroke-opacity="0.4"/>
           </pattern>
-          <rect x="53" y="40" width="126" height="59" fill="url(#hatch)"/>
-          <rect x="192" y="40" width="127" height="59" fill="url(#hatch)"/>
-          <rect x="53" y="111" width="126" height="58" fill="url(#hatch)"/>
-          <rect x="192" y="111" width="127" height="58" fill="url(#hatch)"/>
-          <!-- Lateral load arrows -->
-          <path d="M10 34 L38 34" stroke="#ff6b1a" stroke-width="2" marker-end="url(#arr)"/>
-          <path d="M10 104 L38 104" stroke="#ff6b1a" stroke-width="2" marker-end="url(#arr)"/>
-          <defs>
-            <marker id="arr" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#ff6b1a"/>
-            </marker>
-          </defs>
-          <text x="200" y="195" font-family="monospace" font-size="9" fill="#4de8f4" text-anchor="middle" letter-spacing="2">3-STOREY RC FRAME — CDP MODEL</text>
+          <rect x="125" y="18" width="150" height="156" fill="url(#hatch)"/>
+          <path d="M125 14V174M200 14V174M275 14V174M115 18H285M115 70H285M115 122H285M110 174H290" fill="none" stroke="#4de8f4" stroke-width="4"/>
+          <path d="M70 18H106M98 12L108 18L98 24" fill="none" stroke="#ff6b1a" stroke-width="2.5"/>
+          <text x="200" y="193" font-family="monospace" font-size="9" fill="#4de8f4" text-anchor="middle" letter-spacing="2">3-STOREY RC FRAME — CDP MODEL</text>
         </svg>
+        <div class="visual-note">Drag to turn. Illustration of side loading, movement is exaggerated.</div>
         <span class="project-badge">FYP</span>
       </div>
       <div class="project-body">
@@ -1043,36 +1096,6 @@
     <div class="project-card reveal">
       <div class="project-visual" style="background:#0d1230;">
         <svg class="project-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
-          <!-- CLT building cross-section -->
-          <rect x="120" y="160" width="160" height="20" fill="none" stroke="#4de8f4" stroke-width="2"/>
-          <rect x="135" y="130" width="130" height="32" fill="none" stroke="#4de8f4" stroke-width="1.5"/>
-          <rect x="150" y="100" width="100" height="32" fill="none" stroke="#4de8f4" stroke-width="1.5"/>
-          <rect x="160" y="70" width="80" height="32"  fill="none" stroke="#4de8f4" stroke-width="1.5"/>
-          <rect x="170" y="40" width="60" height="32"  fill="none" stroke="#4de8f4" stroke-width="1.5"/>
-          <!-- Spring symbols for MechRV3D -->
-          <path d="M100,160 C90,155 110,145 100,140 C90,135 110,125 100,120" stroke="#ff6b1a" stroke-width="2" fill="none"/>
-          <path d="M300,160 C310,155 290,145 300,140 C310,135 290,125 300,120" stroke="#ff6b1a" stroke-width="2" fill="none"/>
-          <text x="200" y="192" font-family="monospace" font-size="9" fill="#4de8f4" text-anchor="middle" letter-spacing="2">MechRV3D — CLT HIGH-RISE SYSTEM</text>
-        </svg>
-        <span class="project-badge">Mitacs</span>
-      </div>
-      <div class="project-body">
-        <div class="project-num">// 03</div>
-        <div class="project-title">MechRV3D MODEL</div>
-        <p class="project-desc">Work on a 3D-printed physical demonstration model of the MechRV3D seismic-resilient mechanism for CLT high-rise buildings, with CAD files and technical documentation. Mitacs Globalink internship at UNBC, Canada, 2026.</p>
-        <div class="project-tags">
-          <span class="project-tag">CLT</span>
-          <span class="project-tag">3D Printing</span>
-          <span class="project-tag">Seismic</span>
-          <span class="project-tag">CAD</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Project 4 -->
-    <div class="project-card reveal">
-      <div class="project-visual" style="background:#0d1230;">
-        <svg class="project-svg" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
           <!-- Python code lines -->
           <rect x="30" y="20" width="340" height="160" rx="4" fill="rgba(13,18,48,0.8)" stroke="#4de8f4" stroke-width="1" stroke-opacity="0.3"/>
           <text x="46" y="44" font-family="monospace" font-size="11" fill="#ff6b1a">def </text>
@@ -1088,7 +1111,7 @@
         <span class="project-badge">Tool</span>
       </div>
       <div class="project-body">
-        <div class="project-num">// 04</div>
+        <div class="project-num">// 03</div>
         <div class="project-title">ACI 318-19 DESIGNER</div>
         <p class="project-desc">Python-based GUI tool implementing ACI 318-19 for automated RC beam flexural and shear design. Made to speed up routine beam design calculations.</p>
         <div class="project-tags">
@@ -1118,11 +1141,10 @@
       <div class="timeline-period">Jul – Oct 2026</div>
       <div class="timeline-title">MITACS GLOBALINK RESEARCH INTERN</div>
       <div class="timeline-org">University of Northern British Columbia · Prince George, Canada</div>
-      <p class="timeline-desc">Investigated the seismic performance of a balloon-type CLT shear wall system, supervised by Dr. Fei Tong. Analyzed published research on rocking and self-centering walls, worked on a 3D-printed demonstration model of the MechRV3D mechanism with CAD files and documentation, and presented the work to the research team.</p>
+      <p class="timeline-desc">Investigated the seismic performance of a balloon-type CLT shear wall system, supervised by Dr. Fei Tong. Analyzed published research on rocking and self-centering walls and energy-dissipation mechanisms, and presented the work to the supervisor and research team.</p>
       <div class="timeline-pills">
         <span class="pill">CLT Structures</span>
         <span class="pill">Seismic Resilience</span>
-        <span class="pill">3D Printing</span>
         <span class="pill">Canada</span>
       </div>
     </div>
@@ -1371,6 +1393,276 @@
   scanEl.style.cssText='position:fixed;top:0;left:0;right:0;height:2px;background:rgba(77,232,244,0.15);z-index:9990;pointer-events:none;animation:scanline 1.8s 0.2s ease forwards;';
   document.body.appendChild(scanEl);
   setTimeout(()=>scanEl.remove(), 2200);
+</script>
+
+<!-- =================== 3D BUILDING =================== -->
+<script type="module">
+  /* If 3D is not available, the flat drawings stay on the page instead */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- You can change these (metres, estimated from a photo of the test building) ---- */
+  const STOREYS = 3;
+  const HEIGHT = 3.2;                    // storey height
+  const WIDTH = 4.4, DEPTH = 5.2;        // size of the building
+  const PORCH = 1.45;                    // depth of the open front part with the stairs
+  const SHAKE_SECONDS = 7;
+  const SHAKE_SIZE = 0.9;                // roof movement in the earthquake (exaggerated)
+  const PUSH_SIZE = 0.42;                // roof movement in the project card (exaggerated)
+  const TOTAL = STOREYS * HEIGHT;
+
+  /* ---- The building ---- */
+  function makeBuilding(THREE, scene, withLoad){
+    const white  = new THREE.MeshStandardMaterial({ color:0xdfe7ee, roughness:0.85 });
+    const steel  = new THREE.MeshStandardMaterial({ color:0x20262e, roughness:0.5, metalness:0.4 });
+    const wood   = new THREE.MeshStandardMaterial({ color:0x5b3d2a, roughness:0.9 });
+    const glass  = new THREE.MeshStandardMaterial({ color:0x123a5c, roughness:0.2, metalness:0.3, emissive:0x0a3a66, emissiveIntensity:0.5 });
+    const edges  = new THREE.LineBasicMaterial({ color:0x1f7f94, transparent:true, opacity:0.55 });
+    const world = new THREE.Group();
+    scene.add(world);
+
+    function add(parent, shape, material, x, y, z, outline = true){
+      const mesh = new THREE.Mesh(shape, material);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = mesh.receiveShadow = true;
+      if(outline) mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(shape, 30), edges));
+      parent.add(mesh);
+      return mesh;
+    }
+    const block = (parent, w, h, d, x, y, z, material, outline) =>
+      add(parent, new THREE.BoxGeometry(w, h, d), material, x, y, z, outline);
+
+    /* A wall with one window. dir: 'x' = along the front, 'z' = along the side */
+    function wall(parent, dir, from, to, fixed, height, win, material){
+      const thick = 0.14, length = to - from;
+      const piece = (a, b, low, high, mat = material, t = thick) => {
+        const mid = from + (a + b) / 2, w = b - a, h = high - low;
+        if(dir === 'x') block(parent, w, h, t, mid, (low + high) / 2, fixed, mat, false);
+        else block(parent, t, h, w, fixed, (low + high) / 2, mid, mat, false);
+      };
+      const [a, b, low, high] = [win[0] * length, win[1] * length, win[2] * height, win[3] * height];
+      piece(0, a, 0, height); piece(b, length, 0, height);
+      if(low > 0) piece(a, b, 0, low);
+      piece(a, b, high, height);
+      piece(a, b, low, high, glass, 0.03);
+      const f = 0.07;
+      piece(a, a + f, low, high, wood, 0.2); piece(b - f, b, low, high, wood, 0.2);
+      piece(a, b, high - f, high, wood, 0.2); piece(a, b, low, low + f, wood, 0.2);
+      piece((a + b) / 2 - f / 2, (a + b) / 2 + f / 2, low, high, wood, 0.08);
+    }
+
+    const C = 0.36, X = WIDTH / 2 - C / 2, FRONT = DEPTH / 2 - C / 2, BACK = -FRONT, INNER = FRONT - PORCH;
+    const base = new THREE.Group();
+    world.add(base);
+    block(base, WIDTH + 0.7, 0.6, DEPTH + 0.7, 0, -0.3, 0, white);
+
+    /* Stairs: a sloping slab with steps on top, rising to the right */
+    const steps = 13, run = X - C / 2 - 0.12, rise = HEIGHT - 0.1;
+    const side = new THREE.Shape();
+    side.moveTo(0, 0);
+    for(let n = 0; n < steps; n++){
+      side.lineTo(run * n / steps, rise * (n + 1) / steps);
+      side.lineTo(run * (n + 1) / steps, rise * (n + 1) / steps);
+    }
+    side.lineTo(run, rise - 0.42);
+    side.lineTo(0.24, 0);
+    const stairShape = new THREE.ExtrudeGeometry(side, { depth:0.8, bevelEnabled:false });
+
+    const floors = [];
+    for(let n = 0; n < STOREYS; n++){
+      const floor = new THREE.Group();
+      floor.matrixAutoUpdate = false;
+      const infill = new THREE.MeshStandardMaterial({ color:0xcfdbe4, roughness:0.95, emissive:0xff4a00, emissiveIntensity:0 });
+      const top = n === STOREYS - 1, B = 0.34;
+      for(const x of [-X, 0, X]) for(const z of [FRONT, INNER, BACK]) block(floor, C, HEIGHT, C, x, HEIGHT / 2, z, white);
+      for(const z of [FRONT, INNER, BACK]) block(floor, WIDTH - C, B, 0.3, 0, HEIGHT - B / 2, z, white, false);
+      for(const x of [-X, 0, X]) block(floor, 0.3, B, DEPTH - C, x, HEIGHT - B / 2, 0, white, false);
+      const h = HEIGHT - B;
+      for(const x of [X + 0.06, -X - 0.06]) wall(floor, 'z', BACK, INNER, x, h, [0.27, 0.70, 0.27, 0.80], infill);
+      wall(floor, 'x', -X, 0, BACK - 0.06, h, [0.28, 0.72, 0.30, 0.80], infill);
+      wall(floor, 'x', 0, X, BACK - 0.06, h, [0.28, 0.72, 0.30, 0.80], infill);
+      wall(floor, 'x', -X, 0, INNER, h, [0.30, 0.74, 0, 0.78], infill);
+      wall(floor, 'x', 0, X, INNER, h, [0.16, 0.42, 0.24, 0.72], infill);
+      add(floor, stairShape, white, C / 2 + 0.04, 0.1, INNER + C / 2 + 0.12);
+      if(top) block(floor, WIDTH + 0.7, 0.42, DEPTH + 0.7, 0, HEIGHT + 0.14, 0, white);
+      else block(floor, WIDTH + 0.7, 0.16, DEPTH + 0.7, 0, HEIGHT + 0.03, 0, white);
+      if(top) block(floor, 0.12, 0.7, 1.0, WIDTH / 2 + 0.41, HEIGHT + 0.02, -0.5, steel, false);
+      world.add(floor);
+      floors.push({ group:floor, infill });
+    }
+
+    /* Orange arrow that shows the side load at roof level */
+    let arrow = null;
+    if(withLoad){
+      const orange = new THREE.MeshStandardMaterial({ color:0xff6b1a, emissive:0xff6b1a, emissiveIntensity:0.55 });
+      arrow = new THREE.Group();
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 1.3, 16), orange);
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.7, 24), orange);
+      rod.rotation.z = tip.rotation.z = -Math.PI / 2;
+      tip.position.x = 1.0;
+      arrow.add(rod, tip);
+      world.add(arrow);
+    }
+
+    const matrix = new THREE.Matrix4();
+    return {
+      world,
+      /* move = sideways position of the ground and each floor; drop = how far each floor has been built (0 to 1) */
+      update(move, built, push){
+        base.position.x = move[0];
+        floors.forEach((f, n) => {
+          const p = built(n);
+          f.group.visible = p > 0;
+          const lean = (move[n + 1] - move[n]) / HEIGHT;
+          matrix.set(1, lean, 0, move[n],  0, 1, 0, n * HEIGHT + (1 - (1 - Math.pow(1 - p, 3))) * 8,  0, 0, 1, 0,  0, 0, 0, 1);
+          f.group.matrix.copy(matrix);
+          f.group.matrixWorldNeedsUpdate = true;
+          f.infill.emissiveIntensity = Math.min(Math.abs(lean) * 2.0, 0.5);
+        });
+        if(arrow){
+          const way = push >= 0 ? 1 : -1;
+          arrow.visible = built(STOREYS - 1) >= 1;
+          arrow.scale.setScalar(0.55 + 0.45 * Math.min(Math.abs(push) * 1.6, 1));
+          arrow.rotation.y = way > 0 ? 0 : Math.PI;
+          arrow.position.set(move[STOREYS] - WIDTH / 2 - (way > 0 ? 1.85 : 1.25), TOTAL + 0.1, 0);
+        }
+      }
+    };
+  }
+
+  /* ---- One 3D picture on the page ---- */
+  function show(THREE, { box, canvas, holder, turn, load, button, room }){
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    holder.classList.add('has-3d');
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+    scene.add(new THREE.HemisphereLight(0xcfe2ff, 0x1a2645, 1.35));
+    const sun = new THREE.DirectionalLight(0xfff4e6, 2.3);
+    sun.position.set(10, 18, 13);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.bias = -0.0004;
+    sun.shadow.normalBias = 0.04;
+    Object.assign(sun.shadow.camera, { left:-10, right:10, top:13, bottom:-10, far:50 });
+    scene.add(sun);
+    const glow = new THREE.PointLight(0xff6b1a, 70, 40);
+    glow.position.set(-9, 5, -7);
+    scene.add(glow);
+    const lines = new THREE.GridHelper(48, 40, 0x4de8f4, 0x4de8f4);
+    lines.material.transparent = true;
+    lines.material.opacity = 0.10;
+    lines.position.y = -0.61;
+    scene.add(lines);
+    const building = makeBuilding(THREE, scene, load);
+
+    function resize(){
+      const w = box.clientWidth, h = box.clientHeight;
+      if(!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      const reach = Math.hypot(WIDTH, DEPTH) / 2 + (load ? 2.4 : 1.6);
+      const tan = Math.tan(camera.fov * Math.PI / 360);
+      const away = Math.max(reach / (tan * camera.aspect), (TOTAL / 2 + room) / tan) + 2.5;
+      camera.position.set(0, TOTAL / 2 + away * 0.24, away * 0.97);
+      camera.lookAt(0, TOTAL / 2 - room * 0.36, 0);
+      camera.updateProjectionMatrix();
+      if(calm) draw(performance.now());
+    }
+
+    let spin = 0, dragging = false, lastX = 0;
+    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      if(!dragging) return;
+      spin = (e.clientX - lastX) * 0.008; turn += spin; lastX = e.clientX;
+      if(calm) draw(performance.now());
+    });
+    for(const name of ['pointerup', 'pointercancel']) canvas.addEventListener(name, () => { dragging = false; });
+
+    let quake = null;
+    if(button) button.addEventListener('click', () => {
+      quake = performance.now();
+      button.classList.add('on'); button.textContent = 'Shaking...';
+      if(calm) requestAnimationFrame(loop);
+    });
+
+    let start = null, before = performance.now();
+    function draw(now){
+      if(start === null) start = now + 250;
+      const step = Math.min((now - before) / 1000, 0.05);
+      before = now;
+      if(!dragging && !calm){ spin *= 0.94; turn += spin + step * 0.15; }
+      building.world.rotation.y = turn;
+      const move = new Array(STOREYS + 1).fill(0);
+      let push = 0;
+      const first = f => Math.sin(f * Math.PI / 2);
+      if(quake !== null){
+        const t = (now - quake) / 1000;
+        if(t >= SHAKE_SECONDS){
+          quake = null;
+          button.classList.remove('on'); button.textContent = 'Shake the building';
+        } else {
+          const size = SHAKE_SIZE * (calm ? 0.35 : 1) * Math.min(t / 0.8, 1) * Math.pow(1 - t / SHAKE_SECONDS, 1.3);
+          for(let n = 0; n <= STOREYS; n++){
+            const f = n / STOREYS;
+            move[n] = size * (0.12 * Math.sin(t * 17) + first(f) * Math.sin(t * 6.5) + 0.22 * Math.sin(f * Math.PI * 1.5) * Math.sin(t * 15));
+          }
+        }
+      } else if(load && !calm){
+        /* Slow pushing left and right, growing in steps like a cyclic test, then starting again */
+        const t = (now - start) / 1000 - STOREYS * 0.45 - 1.2, cycle = 3.6, number = 6;
+        if(t > 0){
+          const c = t / cycle, level = (Math.floor(c) % number + 1) / number;
+          push = Math.sin(c * 2 * Math.PI) * level;
+          for(let n = 1; n <= STOREYS; n++) move[n] = PUSH_SIZE * push * first(n / STOREYS);
+        }
+      }
+      building.update(move, n => calm ? 1 : Math.min(Math.max((now - start - n * 450) / 900, 0), 1), push);
+      renderer.render(scene, camera);
+    }
+
+    /* Draw only while it is on the screen, to save battery */
+    let seen = false, running = false;
+    function loop(now){
+      draw(now);
+      if((calm && quake === null) || !seen || document.hidden){ running = false; return; }
+      running = true;
+      requestAnimationFrame(loop);
+    }
+    function wake(){ if(!running && !calm && seen && !document.hidden){ running = true; before = performance.now(); requestAnimationFrame(loop); } }
+    new IntersectionObserver(list => { seen = list[list.length - 1].isIntersecting; wake(); }, { threshold:0.05 }).observe(box);
+    document.addEventListener('visibilitychange', wake);
+    new ResizeObserver(resize).observe(box);
+    resize();
+  }
+
+  const $ = id => document.getElementById(id);
+  const views = [
+    { box:$('hero3d'), canvas:$('building'), holder:$('hero'), turn:-0.75, load:false, button:$('quakeBtn'), room:3.1 },
+    { box:$('fypView'), canvas:$('fypBuilding'), holder:$('fypCard'), turn:-0.6, load:true, button:null, room:2.2 }
+  ];
+  try {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+    for(const view of views){
+      try { show(THREE, view); }
+      catch(err){ view.holder.classList.remove('has-3d'); console.warn('3D model not shown:', err); }
+    }
+  } catch(err) { console.warn('3D models not shown:', err); }
+
+  /* ---- Project cards tilt a little under the mouse ---- */
+  if(!calm && matchMedia('(hover: hover) and (pointer: fine)').matches){
+    document.querySelectorAll('.project-card:not(.feature)').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const b = card.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+        card.style.transition = 'transform 0.12s ease-out, box-shadow 0.3s';
+        card.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 9}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transition = 'transform 0.4s ease, box-shadow 0.3s'; card.style.transform = ''; });
+    });
+  }
 </script>
 
 </body>
