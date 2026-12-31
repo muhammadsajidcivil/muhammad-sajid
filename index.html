@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Muhammad Sajid — Civil & Structural Engineer</title>
+  <meta name="description" content="Muhammad Sajid, B.Sc. Civil Engineering graduate of UET Peshawar (2026). Seismic engineering, finite element modelling and structural design. Former Mitacs Globalink Research Intern at UNBC, Canada.">
+  <meta property="og:title" content="Muhammad Sajid — Civil & Structural Engineer">
+  <meta property="og:description" content="Seismic engineering, finite element modelling and structural design. UET Peshawar graduate, 2026.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307091a'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='bold' font-size='30' fill='%23ff6b1a' text-anchor='middle'%3EMS%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
@@ -148,7 +153,7 @@
     .hero-tag::after  { content: ' ]'; }
     .hero-name {
       font-family: var(--display);
-      font-size: clamp(72px, 10vw, 160px);
+      font-size: clamp(56px, 10vw, 160px);
       line-height: 0.9;
       letter-spacing: 4px;
       color: var(--white);
@@ -364,25 +369,15 @@
       border: 1px solid rgba(77,232,244,0.15);
     }
 
-    /* Progress bars */
-    .bar-group { margin-top:32px; display:flex; flex-direction:column; gap:14px; }
-    .bar-label {
-      display:flex; justify-content:space-between;
-      font-family: var(--mono); font-size:10px;
-      letter-spacing:1px; text-transform:uppercase;
-      color: var(--concrete2); margin-bottom:6px;
+    /* Certifications and awards */
+    .cred-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:40px 60px; margin-top:64px; }
+    .cred-title { font-family: var(--display); font-size:24px; letter-spacing:2px; color: var(--white); margin-bottom:14px; }
+    .cred-list { list-style:none; }
+    .cred-list li {
+      font-size:14px; line-height:1.6; color: var(--concrete2);
+      padding:12px 0; border-bottom:1px solid rgba(77,232,244,0.08);
     }
-    .bar-track {
-      height:3px; background: rgba(255,255,255,0.07);
-      position:relative; overflow:hidden;
-    }
-    .bar-fill {
-      height:100%;
-      background: linear-gradient(90deg, var(--orange), var(--orange2));
-      transform: scaleX(0); transform-origin: left;
-      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .bar-fill.animate { transform: scaleX(1); }
+    .cred-list strong { color: var(--concrete); font-weight:500; }
 
     /* ===================== PROJECTS ===================== */
     #projects { background: var(--navy2); }
@@ -507,39 +502,6 @@
     .gtab:hover { border-color: var(--cyan); color: var(--cyan); }
     .gtab.active { background: var(--cyan); border-color: var(--cyan); color: var(--navy); }
 
-    .gallery-upload {
-      border: 1px dashed rgba(255,107,26,0.35);
-      background: rgba(255,107,26,0.03);
-      padding: 32px; margin-bottom:48px;
-      display:flex; flex-wrap:wrap; gap:20px; align-items:center;
-      justify-content:space-between;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .gallery-upload.dragover { border-color: var(--orange); background: rgba(255,107,26,0.08); }
-    .gu-left { display:flex; flex-direction:column; gap:6px; }
-    .gu-title {
-      font-family: var(--display); font-size:22px; letter-spacing:1px; color:var(--white);
-    }
-    .gu-sub { font-family: var(--mono); font-size:11px; color:var(--concrete2); letter-spacing:0.5px; }
-    .gu-controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-    .gu-select, .gu-input {
-      font-family: var(--mono); font-size:11px; letter-spacing:1px;
-      background: var(--navy); color: var(--concrete);
-      border:1px solid rgba(77,232,244,0.2);
-      padding:10px 14px; outline:none;
-    }
-    .gu-input { width:200px; }
-    .gu-btn {
-      font-family: var(--mono); font-size:11px; letter-spacing:2px; text-transform:uppercase;
-      padding:12px 26px; background: var(--orange); color: var(--navy);
-      border:none; cursor:none; transition: transform 0.2s;
-    }
-    .gu-btn:hover { transform: translateY(-2px); }
-    .gu-note {
-      font-family: var(--mono); font-size:9px; color: rgba(191,200,214,0.45);
-      letter-spacing:1px; margin-top:14px; line-height:1.6; max-width:100%;
-    }
-
     .gallery-grid {
       display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
       gap:20px;
@@ -557,26 +519,10 @@
       font-family: var(--mono); font-size:9px; letter-spacing:2px; text-transform:uppercase;
       padding:4px 10px; background: var(--cyan); color: var(--navy);
     }
-    .gitem-del {
-      position:absolute; top:10px; right:10px; width:26px; height:26px;
-      background: rgba(7,9,26,0.75); color:var(--concrete);
-      border:1px solid rgba(255,255,255,0.2);
-      display:flex; align-items:center; justify-content:center;
-      font-family: var(--mono); font-size:13px; cursor:none;
-      opacity:0; transition: opacity 0.2s;
-    }
-    .gitem:hover .gitem-del { opacity:1; }
     .gitem-cap {
       padding:14px 16px;
       font-size:12.5px; line-height:1.6; color:var(--concrete2);
     }
-    .gallery-empty {
-      font-family: var(--mono); font-size:12px; letter-spacing:1px;
-      color: var(--concrete2); padding: 40px 0; text-align:center;
-      border:1px dashed rgba(191,200,214,0.15);
-      display: none;
-    }
-
     /* ===================== CONTACT ===================== */
     #contact {
       background: var(--navy2);
@@ -658,10 +604,39 @@
     }
     .reveal.visible { opacity:1; transform:translateY(0); }
 
+    /* ===================== PHONE MENU ===================== */
+    .nav-toggle {
+      display:none; font-family: var(--mono); font-size:12px; letter-spacing:2px;
+      padding:10px 16px; background:transparent; color: var(--white);
+      border:1px solid rgba(77,232,244,0.3);
+    }
+    a:focus-visible, button:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
+
+    /* Phones and tablets have no mouse, so the custom cursor is only for computers */
+    @media (hover: none), (pointer: coarse) {
+      .cursor, .cursor-trail { display:none; }
+      body, a, button, .skill-card, .project-card, .gitem { cursor:auto !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration:0.01ms !important; animation-delay:0s !important; transition-duration:0.01ms !important; }
+      html { scroll-behavior:auto; }
+    }
+
     /* ===================== RESPONSIVE ===================== */
     @media(max-width:900px){
       nav { padding:16px 24px; }
-      .nav-links { display:none; }
+      .nav-cta { display:none; }
+      .nav-toggle { display:block; }
+      .nav-links {
+        display:none; position:absolute; top:100%; left:0; right:0;
+        flex-direction:column; gap:0; background: var(--navy);
+        border-bottom:1px solid rgba(77,232,244,0.2);
+      }
+      .nav-links.open { display:flex; }
+      .nav-links a { display:block; padding:16px 24px; font-size:13px; }
+      .project-visual { height:170px; }
+      .projects-grid { grid-template-columns:1fr; }
+      .spec-row { gap:16px; }
       section { padding:80px 24px; }
       #hero { padding:100px 24px 60px; }
       .about-grid { grid-template-columns:1fr; gap:40px; }
@@ -682,15 +657,16 @@
 <!-- =================== NAVBAR =================== -->
 <nav>
   <div class="nav-logo">M.<span>SAJID</span></div>
-  <ul class="nav-links">
+  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">MENU</button>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#about"      data-num="01">About</a></li>
     <li><a href="#skills"     data-num="02">Skills</a></li>
     <li><a href="#projects"   data-num="03">Projects</a></li>
     <li><a href="#experience" data-num="04">Experience</a></li>
-    <li><a href="#gallery"    data-num="05">Gallery</a></li>
-    <li><a href="#contact"    data-num="06">Contact</a></li>
+    <li id="galleryNav"><a href="#gallery"    data-num="05">Gallery</a></li>
+    <li><a href="#contact"    data-num="06" id="contactNav">Contact</a></li>
   </ul>
-  <a class="nav-cta" href="#contact">Hire Me</a>
+  <a class="nav-cta" href="#contact">Contact Me</a>
 </nav>
 
 <!-- =================== HERO =================== -->
@@ -760,12 +736,12 @@
   <div class="hero-tag">Civil & Structural Engineer</div>
   <div style="font-family:var(--mono); font-size:10.5px; letter-spacing:2px; color:var(--orange2); text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:8px; opacity:0; animation: fadeUp 0.7s 0.4s ease forwards;">
     <span style="width:6px;height:6px;background:var(--orange);border-radius:50%;display:inline-block;animation:blink 1.6s infinite;"></span>
-    Currently — Mitacs Globalink Intern, UNBC Spark Lab, Canada
+    Graduated 2026 — Open to graduate research positions
   </div>
   <h1 class="hero-name">
     MUHAMMAD<br><span class="accent">SAJID</span>
   </h1>
-  <div class="hero-title">BSc Civil Engineering — UET Peshawar, 2026</div>
+  <div class="hero-title">B.Sc. Civil Engineering — UET Peshawar, 2026</div>
   <p class="hero-desc">
     Structural analysis. Seismic engineering. Finite element modelling.
     Building what holds the world together —
@@ -774,21 +750,22 @@
   </p>
   <div class="hero-actions">
     <a class="btn-primary" href="#projects">View Projects</a>
+    <a class="btn-secondary" href="Muhammad_Sajid_CV_Web.pdf" target="_blank" rel="noopener">Download CV</a>
     <a class="btn-secondary" href="#contact">Get In Touch</a>
   </div>
 
   <div class="hero-stats">
     <div class="stat-item">
-      <div class="stat-val">3.6</div>
+      <div class="stat-val">3.60</div>
       <div class="stat-label">CGPA / 4.00</div>
     </div>
     <div class="stat-item">
-      <div class="stat-val">3+</div>
-      <div class="stat-label">Research Roles</div>
+      <div class="stat-val">3</div>
+      <div class="stat-label">Research Projects</div>
     </div>
     <div class="stat-item">
-      <div class="stat-val">5+</div>
-      <div class="stat-label">FEA Software</div>
+      <div class="stat-val">4</div>
+      <div class="stat-label">Structural Analysis Tools</div>
     </div>
     <div class="stat-item">
       <div class="stat-val">2026</div>
@@ -808,22 +785,27 @@
     <div class="about-text reveal">
       <p>
         I am a Civil Engineering graduate of <strong>UET Peshawar</strong>
-        (Batch 2022–2026), with a CGPA of <strong>3.6/4.00</strong>,
+        (2022–2026), with a CGPA of <strong>3.60/4.00</strong>,
         specialising in structural engineering, finite element analysis,
         and seismic design.
       </p>
       <p>
-        I served as a <strong>Research Assistant</strong> on an
+        I worked as a <strong>Research Assistant</strong> on an
         HEC Technology Development Fund project, evaluating the seismic
         performance of fly ash brick masonry structures. My Final Year Project
         involved advanced numerical modelling of a 3-storey RC building using the
-        <strong>Concrete Damage Plasticity</strong> model in Abaqus.
+        <strong>Concrete Damaged Plasticity</strong> model in Abaqus.
       </p>
       <p>
-        I am currently a <strong>Mitacs Globalink Research Intern</strong>
-        at the University of Northern British Columbia (2026), developing a
-        3D-printed physical demonstration model for the MechRV3D
-        seismic-resilient CLT high-rise structural mechanism.
+        From July to October 2026, I was a <strong>Mitacs Globalink Research Intern</strong>
+        at the University of Northern British Columbia (UNBC), Canada. I studied
+        cross-laminated timber (CLT) shear walls and worked on a 3D-printed
+        demonstration model of the MechRV3D seismic-resilient mechanism for CLT
+        high-rise buildings.
+      </p>
+      <p>
+        I am now looking for <strong>graduate research opportunities</strong> in
+        structural and earthquake engineering.
       </p>
       <div class="about-tags">
         <span class="tag">Seismic Engineering</span>
@@ -841,11 +823,15 @@
       </div>
       <div class="spec-row">
         <span class="spec-key">Degree</span>
-        <span class="spec-val">BSc Civil Engineering</span>
+        <span class="spec-val">B.Sc. Civil Engineering</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Status</span>
+        <span class="spec-val highlight">Graduated 2026</span>
       </div>
       <div class="spec-row">
         <span class="spec-key">CGPA</span>
-        <span class="spec-val highlight">3.6 / 4.00</span>
+        <span class="spec-val highlight">3.60 / 4.00</span>
       </div>
       <div class="spec-row">
         <span class="spec-key">Specialisation</span>
@@ -856,7 +842,7 @@
         <span class="spec-val highlight">Mitacs Globalink · UNBC</span>
       </div>
       <div class="spec-row">
-        <span class="spec-key">Supervisor</span>
+        <span class="spec-key">Internship Supervisor</span>
         <span class="spec-val">Dr. Fei Tong</span>
       </div>
       <div class="spec-row">
@@ -864,8 +850,8 @@
         <span class="spec-val">Prof. Dr. Khan Shahzada</span>
       </div>
       <div class="spec-row">
-        <span class="spec-key">Role — LHWS</span>
-        <span class="spec-val highlight">President</span>
+        <span class="spec-key">Leadership</span>
+        <span class="spec-val">President, LHWS (2025–26)</span>
       </div>
     </div>
   </div>
@@ -894,7 +880,7 @@
     <div class="skill-card reveal">
       <span class="skill-icon">🔬</span>
       <div class="skill-title">FINITE ELEMENT</div>
-      <p class="skill-desc">Advanced nonlinear FEA including Concrete Damage Plasticity, cyclic loading simulations, and mesh convergence studies.</p>
+      <p class="skill-desc">Advanced nonlinear FEA including Concrete Damaged Plasticity, cyclic loading simulations, and mesh convergence studies.</p>
       <div class="skill-tools">
         <span class="skill-tool">Abaqus</span>
       </div>
@@ -918,6 +904,7 @@
       <div class="skill-tools">
         <span class="skill-tool">AutoCAD</span>
         <span class="skill-tool">Revit</span>
+        <span class="skill-tool">Navisworks</span>
       </div>
     </div>
 
@@ -939,52 +926,31 @@
       <div class="skill-tools">
         <span class="skill-tool">Excel</span>
         <span class="skill-tool">Pandas</span>
+        <span class="skill-tool">GIS</span>
+        <span class="skill-tool">Primavera P6</span>
       </div>
     </div>
 
   </div>
 
-  <!-- Proficiency bars -->
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;margin-top:64px;" class="reveal">
+  <!-- Certifications and awards -->
+  <div class="cred-grid reveal">
     <div>
-      <div class="bar-group" id="bars">
-        <div>
-          <div class="bar-label"><span>Abaqus / FEA</span><span>92%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="--w:0.92"></div></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>ETABS / SAP2000</span><span>88%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="--w:0.88"></div></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>Python Programming</span><span>80%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="--w:0.80"></div></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>Seismic Analysis</span><span>85%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="--w:0.85"></div></div>
-        </div>
-      </div>
+      <h3 class="cred-title">CERTIFICATIONS</h3>
+      <ul class="cred-list">
+        <li><strong>Concrete Multi Storey Building - System Design (Specialization)</strong><br>L&amp;T EduTech, Coursera, May 2025</li>
+        <li><strong>BIM Fundamentals for Engineers</strong><br>National Taiwan University, Coursera</li>
+        <li><strong>BIM Applications for Engineers</strong><br>National Taiwan University, Coursera</li>
+        <li><strong>Learn AutoCAD 2D &amp; 3D: From Zero to Hero</strong><br>Udemy</li>
+        <li><strong>GIS Software &amp; Application Online Course</strong><br>Udemy</li>
+      </ul>
     </div>
     <div>
-      <div class="bar-group">
-        <div>
-          <div class="bar-label"><span>AutoCAD / Revit</span><span>78%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="--w:0.78"></div></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>RC Design (ACI/BCP)</span><span>87%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="--w:0.87"></div></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>Data Analysis (Excel/Pandas)</span><span>80%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="--w:0.80"></div></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>Research Writing</span><span>82%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="--w:0.82"></div></div>
-        </div>
-      </div>
+      <h3 class="cred-title">AWARDS</h3>
+      <ul class="cred-list">
+        <li><strong>Mitacs Globalink Research Internship, 2026</strong><br>Selected for an international research internship at UNBC, Canada</li>
+        <li><strong>Prime Minister’s Laptop Scheme</strong><br>Prime Minister’s Youth Programme, Pakistan</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -1033,7 +999,7 @@
       <div class="project-body">
         <div class="project-num">// 01</div>
         <div class="project-title">CDP NONLINEAR FEA</div>
-        <p class="project-desc">Numerical modelling of a 3-storey RC frame with masonry infill walls under cyclic lateral loading using Concrete Damage Plasticity in Abaqus, validated against PhD experimental data.</p>
+        <p class="project-desc">Numerical modelling of a 3-storey RC frame with masonry infill walls under cyclic lateral loading using Concrete Damaged Plasticity in Abaqus, validated against PhD experimental data.</p>
         <div class="project-tags">
           <span class="project-tag">Abaqus</span>
           <span class="project-tag">CDP Model</span>
@@ -1093,7 +1059,7 @@
       <div class="project-body">
         <div class="project-num">// 03</div>
         <div class="project-title">MechRV3D MODEL</div>
-        <p class="project-desc">3D-printed physical demonstration model of the MechRV3D seismic-resilient structural mechanism for CLT high-rise buildings, along with CAD files and full technical documentation. — UNBC, Canada.</p>
+        <p class="project-desc">Work on a 3D-printed physical demonstration model of the MechRV3D seismic-resilient mechanism for CLT high-rise buildings, with CAD files and technical documentation. Mitacs Globalink internship at UNBC, Canada, 2026.</p>
         <div class="project-tags">
           <span class="project-tag">CLT</span>
           <span class="project-tag">3D Printing</span>
@@ -1124,7 +1090,7 @@
       <div class="project-body">
         <div class="project-num">// 04</div>
         <div class="project-title">ACI 318-19 DESIGNER</div>
-        <p class="project-desc">Python-based GUI tool implementing ACI 318-19 for automated RC beam flexural and shear design. Built as a freelancing portfolio differentiator and practical engineering automation tool.</p>
+        <p class="project-desc">Python-based GUI tool implementing ACI 318-19 for automated RC beam flexural and shear design. Made to speed up routine beam design calculations.</p>
         <div class="project-tags">
           <span class="project-tag">Python</span>
           <span class="project-tag">ACI 318-19</span>
@@ -1149,10 +1115,10 @@
 
     <div class="timeline-item">
       <div class="timeline-dot"></div>
-      <div class="timeline-period">Summer 2026</div>
-      <div class="timeline-title">MITACS GLOBALINK INTERN</div>
+      <div class="timeline-period">Jul – Oct 2026</div>
+      <div class="timeline-title">MITACS GLOBALINK RESEARCH INTERN</div>
       <div class="timeline-org">University of Northern British Columbia · Prince George, Canada</div>
-      <p class="timeline-desc">Building a 3D-printed physical demonstration model for the MechRV3D seismic-resilient mechanism for CLT high-rise buildings, supervised by Dr. Fei Tong. Producing CAD files and comprehensive technical documentation.</p>
+      <p class="timeline-desc">Investigated the seismic performance of a balloon-type CLT shear wall system, supervised by Dr. Fei Tong. Analyzed published research on rocking and self-centering walls, worked on a 3D-printed demonstration model of the MechRV3D mechanism with CAD files and documentation, and presented the work to the research team.</p>
       <div class="timeline-pills">
         <span class="pill">CLT Structures</span>
         <span class="pill">Seismic Resilience</span>
@@ -1163,10 +1129,10 @@
 
     <div class="timeline-item">
       <div class="timeline-dot"></div>
-      <div class="timeline-period">2025 – 2026</div>
+      <div class="timeline-period">May 2025 – Apr 2026</div>
       <div class="timeline-title">RESEARCH ASSISTANT</div>
       <div class="timeline-org">HEC Technology Development Fund · UET Peshawar</div>
-      <p class="timeline-desc">Seismic performance evaluation of fly ash brick masonry structures. Responsible for experimental data processing, hysteresis analysis, and co-authoring research outputs.</p>
+      <p class="timeline-desc">Evaluated the seismic performance of fly ash brick masonry structures. Processed experimental data, carried out hysteresis analysis, and contributed to the research outputs.</p>
       <div class="timeline-pills">
         <span class="pill">HEC-TDF</span>
         <span class="pill">Masonry</span>
@@ -1177,9 +1143,23 @@
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="timeline-period">2025 – 2026</div>
+      <div class="timeline-title">FINAL YEAR PROJECT</div>
+      <div class="timeline-org">Supervised by Prof. Dr. Khan Shahzada & Dr. Zeeshan Ahmad · UET Peshawar</div>
+      <p class="timeline-desc">Carried out nonlinear FEA of a 3-storey RC building with masonry infill under cyclic lateral loading, using the Concrete Damaged Plasticity model in Abaqus. Calibrated the model and validated it against experimental data.</p>
+      <div class="timeline-pills">
+        <span class="pill">Abaqus</span>
+        <span class="pill">CDP</span>
+        <span class="pill">Cyclic</span>
+        <span class="pill">Validation</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">2025 – 2026</div>
       <div class="timeline-title">PRESIDENT — LHWS</div>
       <div class="timeline-org">Let's Help Welfare Society · UET Peshawar</div>
-      <p class="timeline-desc">Led community welfare initiatives including plantation drives, cleanliness campaigns, an orphanage visit, and environmental projects in collaboration with external partners and government organisations.</p>
+      <p class="timeline-desc">Led the student welfare society. Arranged a seminar every week during the semester, except in exams and holidays, along with orphanage visits, plantation drives, cleanliness campaigns, and environmental projects with external partners and government organisations.</p>
       <div class="timeline-pills">
         <span class="pill">Leadership</span>
         <span class="pill">Community</span>
@@ -1189,15 +1169,13 @@
 
     <div class="timeline-item">
       <div class="timeline-dot"></div>
-      <div class="timeline-period">2025 – 2026</div>
-      <div class="timeline-title">FINAL YEAR PROJECT</div>
-      <div class="timeline-org">Supervised by Prof. Dr. Khan Shahzada & Dr. Zeeshan Ahmad · UET Peshawar</div>
-      <p class="timeline-desc">Nonlinear FEA of a 3-storey RC building with masonry infill under cyclic lateral loading using the Concrete Damage Plasticity model in Abaqus. Full model calibration and validation against experimental data.</p>
+      <div class="timeline-period">2024 – 2025</div>
+      <div class="timeline-title">MANAGEMENT HEAD — LHWS</div>
+      <div class="timeline-org">Let's Help Welfare Society · UET Peshawar</div>
+      <p class="timeline-desc">Managed the planning of the society's weekly seminars and its orphanage visits.</p>
       <div class="timeline-pills">
-        <span class="pill">Abaqus</span>
-        <span class="pill">CDP</span>
-        <span class="pill">Cyclic</span>
-        <span class="pill">Validation</span>
+        <span class="pill">Management</span>
+        <span class="pill">Event Planning</span>
       </div>
     </div>
 
@@ -1205,15 +1183,15 @@
 </section>
 
 <!-- =================== GALLERY =================== -->
-<section id="gallery">
+<section id="gallery" hidden>
   <div class="section-header reveal">
     <span class="section-num">// 05</span>
     <h2 class="section-title">SITE LOG</h2>
     <div class="section-line"></div>
   </div>
   <p class="gallery-intro reveal">
-    A running record of work in progress — FYP model renders, HEC-TDF test results,
-    Mitacs lab shots from UNBC, and LHWS field activity. Filter by category to browse.
+    Photos from my final year project, the HEC-TDF tests, the Mitacs internship at UNBC,
+    and LHWS community work. Choose a category to filter.
   </p>
 
   <div class="gallery-tabs reveal" id="galleryTabs">
@@ -1225,83 +1203,45 @@
     <button class="gtab" data-filter="other">Other</button>
   </div>
 
-  <div id="adminPanel" style="display:none;">
-    <div class="gallery-upload reveal" id="dropZone">
-      <div class="gu-left">
-        <div class="gu-title">Add to the log</div>
-        <div class="gu-sub">Drag a photo in, or click "Choose File" — then tag and caption it.</div>
-      </div>
-      <div class="gu-controls">
-        <select class="gu-select" id="gCategory">
-          <option value="fyp">FYP</option>
-          <option value="hectdf">HEC-TDF</option>
-          <option value="mitacs">Mitacs · UNBC</option>
-          <option value="lhws">LHWS / Community</option>
-          <option value="other">Other</option>
-        </select>
-        <input class="gu-input" id="gCaption" type="text" placeholder="Short caption..." maxlength="90">
-        <input type="file" id="gFile" accept="image/*" style="display:none">
-        <button class="gu-btn" id="gChoose">Choose File</button>
-      </div>
-    </div>
-    <div class="gu-note">
-      Photos you add here render instantly and save to this browser (localStorage), so you can preview and
-      curate the log yourself. Because this is a static HTML site with no server, they won't yet be visible
-      to other visitors — click "Export Gallery Data" (bottom of this section) after curating, and drop the
-      downloaded file + images into your project folder as described in the code comments, so the log
-      becomes permanent and visible to everyone.
-    </div>
-  </div>
-
-  <div class="gallery-grid reveal" id="galleryGrid"></div>
-  <div class="gallery-empty" id="galleryEmpty">NO ENTRIES YET IN THIS CATEGORY — ADD YOUR FIRST PHOTO ABOVE.</div>
-
-  <div id="adminActions" style="display:none; margin-top:32px; gap:16px; flex-wrap:wrap;">
-    <button class="btn-secondary" id="gExport" style="font-family:var(--mono); cursor:none;">Export Gallery Data</button>
-    <button class="btn-secondary" id="gClear" style="font-family:var(--mono); cursor:none;">Clear Local Preview</button>
-  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
 </section>
 
 <!-- =================== CONTACT =================== -->
 <section id="contact">
   <div class="section-header reveal" style="justify-content:center;text-align:center;flex-direction:column;align-items:center;">
-    <span class="section-num" style="margin-bottom:16px;">// 06</span>
+    <span class="section-num" id="contactNum" style="margin-bottom:16px;">// 06</span>
   </div>
   <div class="contact-intro reveal">
     LET'S<br><span>BUILD</span><br>SOMETHING.
   </div>
   <p class="contact-sub reveal">
-    Open to graduate research positions, funded MASc/PhD opportunities in Canada,
-    and engineering collaborations worldwide.
+    I graduated in 2026 and am open to graduate research positions, funded MASc/PhD
+    opportunities in Canada, and engineering collaborations worldwide.
   </p>
   <div class="contact-links reveal">
     <a class="contact-link" href="mailto:muhammad.sajid.ce1@gmail.com">
       <span class="lbl">EMAIL</span>
       muhammad.sajid.ce1@gmail.com
     </a>
-    <a class="contact-link" href="mailto:22pwciv5979@uetpeshawar.edu.pk">
-      <span class="lbl">UNIVERSITY EMAIL</span>
-      22pwciv5979@uetpeshawar.edu.pk
-    </a>
-    <a class="contact-link" href="https://www.linkedin.com/in/muhammad-sajid-2829642a5/" target="_blank">
+    <a class="contact-link" href="https://www.linkedin.com/in/muhammad-sajid-2829642a5/" target="_blank" rel="noopener">
       <span class="lbl">LINKEDIN</span>
       muhammad-sajid
     </a>
-    <a class="contact-link" href="https://github.com/muhammadsajidcivil" target="_blank">
+    <a class="contact-link" href="https://github.com/muhammadsajidcivil" target="_blank" rel="noopener">
       <span class="lbl">GITHUB</span>
       muhammadsajidcivil
     </a>
-    <a class="contact-link" href="#">
+    <span class="contact-link">
       <span class="lbl">LOCATION</span>
       Peshawar, Pakistan
-    </a>
+    </span>
   </div>
 </section>
 
 <!-- =================== FOOTER =================== -->
 <footer>
   <div class="footer-copy">
-    © 2026 — MUHAMMAD <span>SAJID</span> — CIVIL & STRUCTURAL ENGINEER
+    © <span id="year" style="color:inherit;">2026</span> — MUHAMMAD <span>SAJID</span> — CIVIL & STRUCTURAL ENGINEER
   </div>
   <div class="footer-copy" style="font-size:9px; color:rgba(138,150,168,0.4);">
     BUILT WITH PRECISION · UET PESHAWAR
@@ -1342,18 +1282,16 @@
   },{ threshold:0.1 });
   timelineItems.forEach(el=>tObs.observe(el));
 
-  /* ---- Bar fill animation ---- */
-  const bars = document.querySelectorAll('.bar-fill');
-  const barObs = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        const w = parseFloat(e.target.style.getPropertyValue('--w'));
-        e.target.style.transform = `scaleX(${w})`;
-        barObs.unobserve(e.target);
-      }
-    });
-  },{ threshold:0.2 });
-  bars.forEach(b=>barObs.observe(b));
+  /* ---- Phone menu ---- */
+  const navToggle = document.getElementById('navToggle');
+  const navLinks  = document.getElementById('navLinks');
+  function setMenu(open){
+    navLinks.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.textContent = open ? 'CLOSE' : 'MENU';
+  }
+  navToggle.addEventListener('click', ()=> setMenu(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click', e=>{ if(e.target.closest('a')) setMenu(false); });
 
   /* ---- Smooth scroll with offset for fixed nav ---- */
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
@@ -1369,54 +1307,49 @@
     if(struct) struct.style.transform = `translateY(${window.scrollY*0.18}px)`;
   }, { passive:true });
 
-  /* ---- Typing cursor ---- */
-  // already CSS animated
+  /* ---- GALLERY ----
+     To add a photo:
+       1. On GitHub, upload the photo into a folder called images
+       2. Add one line inside GALLERY below, like the example (without the two slashes)
+     Categories: fyp, hectdf, mitacs, lhws, other
+     The gallery stays hidden until there is at least one photo. */
+  const GALLERY = [
+    // { file: 'images/abaqus-model.jpg', category: 'fyp', caption: 'Abaqus model of the 3-storey RC frame' },
+  ];
 
-  /* ---- GALLERY ---- */
   (function(){
-    const STORAGE_KEY = 'sajid_gallery_items_v1';
-    const ADMIN_KEY = 'sajid2026edit'; // change this to your own secret, then bookmark ?admin=yoursecret
-    const isAdmin = new URLSearchParams(window.location.search).get('admin') === ADMIN_KEY;
-    if(isAdmin){
-      document.getElementById('adminPanel').style.display = 'block';
-      document.getElementById('adminActions').style.display = 'flex';
-    }
-
-    const grid   = document.getElementById('galleryGrid');
-    const empty  = document.getElementById('galleryEmpty');
-    const tabs   = document.getElementById('galleryTabs');
-    const fileInput = document.getElementById('gFile');
-    const chooseBtn = document.getElementById('gChoose');
-    const catSelect  = document.getElementById('gCategory');
-    const capInput   = document.getElementById('gCaption');
-    const dropZone   = document.getElementById('dropZone');
-    const exportBtn  = document.getElementById('gExport');
-    const clearBtn   = document.getElementById('gClear');
-
+    const section = document.getElementById('gallery');
+    const grid = document.getElementById('galleryGrid');
+    const tabs = document.getElementById('galleryTabs');
     const labels = { fyp:'FYP', hectdf:'HEC-TDF', mitacs:'Mitacs · UNBC', lhws:'LHWS', other:'Other' };
-    let activeFilter = 'all';
-
-    function load(){
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-      catch(e){ return []; }
+    if(!GALLERY.length){
+      document.getElementById('galleryNav').remove();
+      document.getElementById('contactNav').dataset.num = '05';
+      document.getElementById('contactNum').textContent = '// 05';
+      return;
     }
-    function save(items){ localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+    section.hidden = false;
+    tabs.querySelectorAll('.gtab').forEach(b=>{
+      const f = b.dataset.filter;
+      if(f !== 'all' && !GALLERY.some(p => p.category === f)) b.remove();
+    });
 
-    function render(){
-      const items = load();
-      const visible = activeFilter === 'all' ? items : items.filter(i => i.category === activeFilter);
+    function render(filter){
       grid.innerHTML = '';
-      empty.style.display = visible.length ? 'none' : 'block';
-      visible.slice().reverse().forEach(item=>{
-        const el = document.createElement('div');
-        el.className = 'gitem';
-        el.innerHTML = `
-          <img src="${item.src}" alt="${item.caption ? item.caption.replace(/"/g,'&quot;') : 'Gallery photo'}">
-          <span class="gitem-badge">${labels[item.category] || 'Other'}</span>
-          ${isAdmin ? `<button class="gitem-del" data-id="${item.id}" title="Remove">&times;</button>` : ''}
-          ${item.caption ? `<div class="gitem-cap">${item.caption}</div>` : ''}
-        `;
-        grid.appendChild(el);
+      GALLERY.filter(p => filter === 'all' || p.category === filter).forEach(p=>{
+        const item = document.createElement('div');
+        item.className = 'gitem';
+        const img = document.createElement('img');
+        img.src = p.file; img.alt = p.caption || 'Gallery photo'; img.loading = 'lazy';
+        const badge = document.createElement('span');
+        badge.className = 'gitem-badge'; badge.textContent = labels[p.category] || 'Other';
+        item.append(img, badge);
+        if(p.caption){
+          const cap = document.createElement('div');
+          cap.className = 'gitem-cap'; cap.textContent = p.caption;
+          item.append(cap);
+        }
+        grid.append(item);
       });
     }
 
@@ -1425,71 +1358,13 @@
       if(!btn) return;
       tabs.querySelectorAll('.gtab').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
-      activeFilter = btn.dataset.filter;
-      render();
+      render(btn.dataset.filter);
     });
-
-    grid.addEventListener('click', e=>{
-      const del = e.target.closest('.gitem-del');
-      if(!del) return;
-      const items = load().filter(i => String(i.id) !== del.dataset.id);
-      save(items);
-      render();
-    });
-
-    function addFile(file){
-      if(!file || !file.type.startsWith('image/')) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const items = load();
-        items.push({
-          id: Date.now() + Math.random().toString(16).slice(2),
-          src: reader.result,
-          category: catSelect.value,
-          caption: capInput.value.trim(),
-          added: new Date().toISOString()
-        });
-        save(items);
-        capInput.value = '';
-        render();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    chooseBtn.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', e => addFile(e.target.files[0]));
-
-    ['dragenter','dragover'].forEach(evt=>{
-      dropZone.addEventListener(evt, e=>{ e.preventDefault(); dropZone.classList.add('dragover'); });
-    });
-    ['dragleave','drop'].forEach(evt=>{
-      dropZone.addEventListener(evt, e=>{ e.preventDefault(); dropZone.classList.remove('dragover'); });
-    });
-    dropZone.addEventListener('drop', e=>{
-      const file = e.dataTransfer.files && e.dataTransfer.files[0];
-      addFile(file);
-    });
-
-    exportBtn.addEventListener('click', () => {
-      const items = load();
-      if(!items.length){ alert('No entries to export yet — add a few photos first.'); return; }
-      const blob = new Blob([JSON.stringify(items, null, 2)], { type:'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'gallery-data.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    clearBtn.addEventListener('click', () => {
-      if(confirm('Clear all locally-previewed gallery photos from this browser?')){
-        localStorage.removeItem(STORAGE_KEY);
-        render();
-      }
-    });
-
-    render();
+    render('all');
   })();
+
+  /* ---- Year in the footer ---- */
+  document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ---- Scanline flash on load ---- */
   const scanEl = document.createElement('div');
